@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Rose Cafe Brand Palette - Pastel Floral */
+    --background: 180 45% 96%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Primary: Soft Rose */
+    --primary: 345 70% 82%;
+    --primary-foreground: 220 20% 10%;
+
+    /* Secondary: Pastel Aqua */
+    --secondary: 177 44% 80%;
+    --secondary-foreground: 220 20% 10%;
+
+    /* Muted: Pale Leaf/Sage */
+    --muted: 75 45% 82%;
+    --muted-foreground: 220 10% 40%;
+
+    /* Accent: Deep Rose */
+    --accent: 345 50% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 177 30% 85%;
+    --input: 177 30% 92%;
+    --ring: 345 70% 82%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --aqua-bg: 177 44% 80%;
+    --rose-light: 345 70% 82%;
+    --rose-accent: 345 50% 65%;
+    --leaf-sage: 75 45% 82%;
+    --text-dark: 220 20% 10%;
+    --text-body: 220 10% 25%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(177 44% 80% / 0.95), hsl(345 70% 82% / 0.9));
+    --gradient-soft: linear-gradient(180deg, hsl(177 44% 96%), hsl(0 0% 100%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(177 44% 98%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 24px -8px hsl(177 44% 50% / 0.15);
+    --shadow-hover: 0 8px 32px -8px hsl(345 50% 65% / 0.25);
+    --shadow-elegant: 0 12px 48px -12px hsl(177 44% 50% / 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Keep light theme for Rose Cafe - vintage aesthetic works best in light */
+    --background: 180 45% 96%;
+    --foreground: 220 20% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-[var(--shadow-hover)];
+  }
+
+  .frosted-glass {
+    @apply backdrop-blur-md bg-white/80 border-white/20;
+  }
+
+  .text-gradient-rose {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-float,
+    .animate-scale-in {
+      animation: none;
+    }
+  }
+}
